@@ -37,13 +37,17 @@ Working with the burp-workflows consist of the following steps:
 * In the tab **Scripts**, you can make some scripts and inject them in the a flow. Scripts enables you to do more advance and complicated works during the test.
 
 # Recording Sequences
-ابتدا تنظیمات پروکسی مرورگر را روی برپ قرار دهید.
-با زدن دکمه نیو در بخش سکونس پنجره سکونس جدید باز می شود.
-دکمه رکورد را فشار دهید. در مرورگر آن سکونس ( قسمت هایی از ورک فلو که مربوط به یک کاربر است ) را می خواهید تست کنید اجرا کنید.  خواهید دید که درخواست های شما در پنجره سمت چپ نمایش داده می شوند.
-می توانید با استفاده از چک باکس فیلتر از نمایش فایلهای جاوا اسکریپت و سی اس اس جلوگیری کنید.
-درخواست های مهم که درخواست های اصلی این سکونس را تشکیل می دهد را انتخاب کنید و در پنل سمت راست بیندازید.
-بدیهی است که ترتیب درخواست ها مهم است.
-به هر دلیلی اگر خواستید می توانید حتی درخواستی را در پنجره پایین تغییر داده و دکمه ریسند را بزنید.
+First set your browsers proxy setting to work with `Burp-suite`.
+Goto **Sequnces** tab. and click **New**. A dialog will appear.
+
+![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/new-sequnce.png)
+
+Enter name and description of the sequence. Then click on the **Record** button.
+In the browser, start surfing with a logged-in user and do the workflow steps with that user. you will see that your requests are listed in the left-side List component.
+Select important and main requests of the sequence and add them to the right-side list. you can use filter checkbox to avoid displaying the static files like javascript and css files.
+Obviously, the order of requests is important.
+
+for any reason, if you need to make a change and resend a request, you can edit request body in the request tab and click **resend** button.
 
 ## Base URL
 بیس یوآرال آن قسمت از آدرس سایت است که در همه درخواست ها ثابت است.
