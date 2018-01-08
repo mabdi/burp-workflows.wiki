@@ -58,7 +58,7 @@ In case of need for request customization, use **resend** option.
 
 ## Base URL
 
-Re-usability for workflows is simply provided by little changes on HTTP requests URLs. Consider an application which is installed on two application servers with different IP/domain and different context roots. One of these installed application is used in alpha testing with address:
+Re-usability for workflows is simply provided by changing the Base URL. Consider an application which is installed on two application servers with different IP/domain and different context roots. One of these installed application is used in alpha testing with address:
 
 > http://alphaserver.inc/alpha/index.php
 
