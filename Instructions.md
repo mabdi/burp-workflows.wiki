@@ -9,9 +9,11 @@ Here is some main features:
 * Scripting to empower your tests
 * Reusing defined test-cases in different versions or different environments of application.
 
-# Installing
-برای نصب این ابزار نسخه جار برنامه را از سایت گیتهاب دانلود کنید و در بخش اکستندر برپ اضافه کنید.
-یا می توانید سورس را دانلود کنید، در یک ابزار کدنویسی بالا بیاورید و آنرا کامپایل کنید و یک JAr بسازید
+# Installation
+To install this tool download the compiled version from the [Hithub Home page](https://github.com/mabdi/burp-workflows/releases). Open burp suite and goto Extender Tab and add the jar file.
+![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/installing.PNG)
+
+Also, you can download the sourcecode, import it to an IDE and make a Burp-suite compatible JAR file.
 
 # Basics
 اولین کاری که بعد از نصب برای انجام تست ها باید بکنید تعریف ورک فلو هاست.
