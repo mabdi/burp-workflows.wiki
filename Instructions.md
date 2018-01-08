@@ -1,7 +1,7 @@
 Welcome to the burp-workflows wiki!
 
 
-The `burp-workflows` is an opensource tool that can be useful in pentesting workflows. This tool is implemented as a plugin for the `burp-suite`, famous security tool. It's compatible with both community and Pro version of burp suite.
+The `burp-workflows` is an opensource tool that can be useful for those struggling with workflow testing. This tool is implemented as a plugin for the `burp-suite`, famous security tool. It's compatible with both community and Pro version of burp suite.
 
 Here is some main features:
 * Recording browser traffics in the workflow definition proccess
