@@ -117,42 +117,42 @@ Click on **+** button. Currently, local variable can be extracted from response 
 * Image Captcha: In the responses with image data, you can use this type of variable. In run-time a pop-up dialog will appear and the image will displayed to you. you should write the text within image. the text you have entered considered as a variable.
 
 ### Global variables
-متغیرهای محلی متغیرهایی هستند که بصورت عمومی در همه ورک فلو ها استفاده می شوند. این متغیرها در دیتابیس ذخیره می شوند. 
-برای ساخت یک متغیر سراسری مانند متغیرهای محلی باید اقدام شود. در پنجره ساخت متغیر باید گزینه Global انتخاب شود.
-اگر نام یک متغیر گلوبال مقدار ثابت return بدون حساسیت به بزرگی و کوچکی باشد بصورت یک متغیرمحلی با نام سناریو ذخیره خواهد شد.
+Global variable are variables that are persistent and you can use them in every workflow runs. we store these variables in database.
+
+Defining a global variable is like defining a local variable, just check the **Global** checkbox in the pop-up window.
 
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/define-varianles2.png)
 
+If you define a global variable with the name **`return`** (incasesensitive), a global variable will made with the name of current scenario that is running.
+
 ## Session Management
-شما می توانید مقدار سشن آیدی که در توکن رد وبدل می شود را برای هر سکونس در ورک فلو تعیین کنید.
-شمای می توانید مقدار ثابت برای آن وارد کنید، یا نام یک متغیر (پارامتر یا محلی یا عمومی) وارد کنید تا در زمان اجرا بصورت خودکار مقداردهی شود.
-اگر این مقدار خالی باشد در هنگام اجرا اقدامی روی مقدار توکن انجام نمی شود و مانند سایر بخش های درخواست رفتار می شود.
+You can manage the session-id token that is passing in the cookie, for each sequence in a flow. You could use a static value, or derive value from a variable (parameter,local or global).
+
+If you leave this filed empty, no action will done to managing cookie in the sequence.
 
 # Deining a Test (Scenario)
-سناریو یا تست کیس استفاده از فلو هایی است که در مرحله قبل ساختیم.
-یعنی به پارامترهای ورودی آن مقدار می دهیم و آن را اجرا می کنیم.
-همچنین بیس یوآرال آن را می توانیم انتخاب کنیم تا تست کیس روی نسخه های مختلف برنامه اجرا شود.
+Scenario or a Test-case is using the flows that we have made in previous step. It's similar to calling functions in programming. We initiate the parameters and start the execution.
+
+The base URL should selected in this step.
 
 # Scripting
-اگر نیاز به پردازش یا عملیات پیچیده تری روی درخواست ها و پاسخ ها دارید، می توانید از بخش اسکریپت نویسی استفاده کنید.
-شما می توانید اسکریپت هایی بنویسید و در 5 نقطه از اجرای یک تست آنها را تزریق کنید:
-- قبل از شروع تست
-- قبل از مقداردهی به پارامترهای یک درخواست
-- بعد از مقداردهی به پارامترهای یک درخواست
-- بعد از دریافت پاسخ 
-- بعد از پایان تست
+If you need a complicated or advanced operations on request or responses, you can use scripting. You can write scripts and inject them in one of the following 5 spots:
+* Before test start
+* Before initializing a request
+* After initializing a request
+* After a response recieved
+* After test done
 
-اسکریپ ها میتوانند به زبان های جاوااسکریپت، پایتون یا روبی باشند.
-برای استفاده از پایتون و روبی باید ماژول های Jython یا JRuby را به برپ معرفی کنید.
-ولی برای اسکریپت نویسی به زبان جاوااسکریپت نیاز به اضافه کردن ماژول جدیید نیست.
+![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/scripting.png)
 
-برای مثال می توانید با استفاده از قطعه کد زیر یک متغیر گلوبال تعریف کنید:
+Scripts can be in javascript, python or ruby. if you are using python or ruby, you must define Jython or JRuby in Burp-suite first. for using javascript no new module is needed.
 
-instance.updateGlobalVariable("session-"+ instance.getParams().get("username")
-		, instance.queryLocalVariable("cookie-login"))
+For example, the following code makes a new global variable with the name generated from values stored in local variables or parameters:
 
-قعلا API این بخش مستند سازی نشده است. ولی شما می توانید با مراجعه به سورس کد و مشاهده کد https://github.com/mabdi/burp-workflows/blob/master/src/com/behsazan/controller/Flow_Running.java
-و سایر کلاس ها به توابع پابلیک آنها دسترسی داشته باشید.
+`instance.updateGlobalVariable("session-"+ instance.getParams().get("username"), instance.queryLocalVariable("cookie-login"))`
 
+The API is not documented yet. But you can read the source code of [Flow_Running](https://github.com/mabdi/burp-workflows/blob/master/src/com/behsazan/controller/Flow_Running.java) Class and other classes and make use of their public members.
 
 # License
+
+TODO
