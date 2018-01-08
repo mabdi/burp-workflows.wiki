@@ -80,15 +80,27 @@ as you see, the `index.php` file is the same file in various version. The part o
 You can reuse test-cases that you have defined for a version, in others version just by changing the `base url` of tests.
 
 # Defining Flows
-ساخت فلو مانند ساخت توابع است. شما سکونس ها پشت هم قرار می دهید. و مشخص می کنید که این ورک فلو با چه پارامترهایی کار کند.
-شما در قسمت هایی از متن درخواست ها پلیس هولدرهایی به شکل §id@params§ اضافه می کنید. این پلیس هولدرها در زمان اجرا با مقدار متغیر های آن پر خواهند شد
+
+Defining flows are similar to defining functions in programming. You join sequences together and make them parametric. 
+
+![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/new-flow.png)
+
+You inject placeholders like `§id@params§` in different parts of a request. In run-time this place holders will filled with the value of the variables.
+
+![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/varianles.png)
 
 ## Variables
-متغیرها به سه دسته تقسیم می شوند.
-نام پارامترها باید آمیخته ای از حروف بزرگ و کوچک، اعداد و دش و آندرلاین باشد.
+We have 3 types of variables.
+
+* Parameter
+* Local
+* Global
+
+
+The name of variables must be consist of _alphabetic_ and _numeric_ characters with _dash _and _underscore_.( Regex: `[A-Za-z0-9\-\_]+`)
 
 ### Parameters
-پارامترها نوعی از متغیرها هستند که در ابتدای اجرای ورک فلو مقداردهی می شوند.
+The parameters are the input value of a workflow and will initialize when workflow is calling. Parameters are defined in New-flow dialog in a comma separated form.
 
 ### Local variables
 متغیرهای محلی نوعی از متغیرها هستند که در وسط یک ورک فلو ساخته و مقداردهی می شوند و در طول آن استفاده می کنند. بعد از پایان اجرا مقدار آنها نیز از بین می رود.
