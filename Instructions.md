@@ -56,14 +56,23 @@ for any reason, if you need to make a change and resend a request, you can edit 
 In the development environments, it's common to use some patterns to distinguish the different version of a app.
 
 For example, the following address is used to version in development phase:
+
 > http://test-me.com/app4dev/index.php
+
 and the following is used to the version in testing phase:
+
 > http://test-me.com/app4test/index.php
+
 and maybe the following for production:
+
 > http://test-me.com/index.php
+
 or for alpha version:
+
 > http://test-me.com/alpha/index.php
+
 and beta:
+
 > http://test-me.com/beta/index.php
 
 as you see, the `index.php` file is the same file in various version. The part of url before the `index.php` is static in the url and will appear in all page in that version. We use the name **Base Url** to the static part of url in a version.
