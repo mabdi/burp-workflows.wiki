@@ -11,29 +11,30 @@ Here is some main features:
 
 # Installation
 To install this tool download the compiled version from the [Hithub Home page](https://github.com/mabdi/burp-workflows/releases). Open burp suite and goto Extender Tab and add the jar file.
+
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/installing.PNG)
 
 Also, you can download the sourcecode, import it to an IDE and make a Burp-suite compatible JAR file.
 
 # Basics
-اولین کاری که بعد از نصب برای انجام تست ها باید بکنید تعریف ورک فلو هاست.
-ما ورک فلو را به این صورت تعریف می کنیم:
-سلسله ای از عملیات که توسط چندین کاربر با نقش های متفاوت در سیستم برای یک هدف خاص انجام می شود.
-بعبارت فنی تر:
-یک ورک فلو تعدادی از درخواست ها و پاسخ هاست که برای انجام کار خاصی توسط کاربرهای مختلف سیستم انجام شده است.
 
-برای مثال کاربر ساده درخواست مشاهده یک فایل را می دهد و کاربر مدیر درخواست تایید را می دهد 
+What we mean when we say **Workflow**:
+> A workflow is a sequence of operations that is done by multiple persons with different roles in a system, to a accomplish a specific goal.
 
-قسمت های مختلف که توسط یک کاربر انجام می شود را توالی (Sequence( می نامیم.
-بعبارتی هر توالی سللسه ای از درخواست هاست که توسط یک کاربر به سرور ارسال می شود.
+more technically:
+> A workflow is a sequence of requests and responses, that is done by different users of a system.
 
-برای مثال اینکه کاربر ادمین از میان درخواست ها یک درخواست را انتخاب کند و آنرا تایید کند یک توالی محسوب می شود.
+for example a user request a file download, his request goes to his manager, and manager confirm the access, then user can download the file. 
 
-در هنگام کار با این برنامه مراحل زیر را خواهیم داشت:
-باید ابتدا توالی ها را در بخش Sequence ذخیره کرد.
-سپس در بخش Flow آنها را به هم مربوط می کنیم و این جریان را پارامتری می کنیم. مثل تعریف توابع در برنامه نویسی، بنابراین با وارد کردن پارامترهای فلو، آن جریان دورباره اجرا خواهد شد ولی مثلا با یک کاربر دیگر یا روی ریسورس دیگر
-در بخش Scenario ما به پارامترهای فلو هایی که تعریف کرده ایم مقدار دهی می کنیم. این سناریو ها می توانند ذخیره شوند تا در زمان توسعه بعد از تغییرات جدید نیاز به دوباره سازی آن نباشد و فقط نیاز به اجرای آن باشد.
-در صورتیکه نیاز به کارهای پیچیده تر باشد میتوانیم با استفاده از بخش Script اسکریپت های بنویسیم و آنها را در بخش های مختلف یک تست تعبیه کنیم.
+We use the name **Sequence** to the parts of a workflow that a single user do. technically a Sequence is the continuous request that is sent by a single user (single session-id) in the workflow.
+
+In the previous example we have 3 sequences: 1. The user searches the file, and submit a request to access that 2. Manager clicks on the requests and view the detail of request and confirm the access 3. The user views the response of manager, and if it's approved, clicks on download.
+
+Working with the burp-workflows consist of the following steps:
+* First define sequences in the **Sequences** Tab.
+* Then, in the **Flows** tab, join the sequences together. make them parametric. this process is like a function definition in programming. you define a module the takes some parameters, do something and maybe return a value.
+* In the tab **Scenarios**, you define test-cases. you select a flow, set values to it parameters and save it. this tab makes your test-cases reusable.
+* In the tab **Scripts**, you can make some scripts and inject them in the a flow. Scripts enables you to do more advance and complicated works during the test.
 
 # Recording Sequences
 ابتدا تنظیمات پروکسی مرورگر را روی برپ قرار دهید.
