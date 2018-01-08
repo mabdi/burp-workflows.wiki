@@ -9,6 +9,8 @@ Here is some main features:
 * Scripting to empower your tests
 * Reusing defined test-cases in different versions or different environments of application.
 
+Using this tool in penetration testing, you dont need anymore to login and logout with differnt users several times.
+
 # Installation
 To install this tool download the compiled version from the [Hithub Home page](https://github.com/mabdi/burp-workflows/releases). Open burp suite and goto Extender Tab and add the jar file.
 
@@ -50,22 +52,23 @@ Obviously, the order of requests is important.
 for any reason, if you need to make a change and resend a request, you can edit request body in the request tab and click **resend** button.
 
 ## Base URL
-بیس یوآرال آن قسمت از آدرس سایت است که در همه درخواست ها ثابت است.
-برای مثال ممکن است آدرس سایتی که در زمان توسعه مورد دسترس است به شکل زیر باشد
-http://test-me.com/app4dev/index.php
-و آدرس زیر برای زمانی باشد که برای تست رفته است
-http://test-me.com/app4test/index.php
-و آدرس زیر برای عملیاتی باشد 
-http://test-me.com/index.php
 
-یا مثلا برای نسخه آلفا 
-http://test-me.com/alpha/index.php
-و نسخه بتا
-http://test-me.com/beta/index.php
+In the development environments, it's common to use some patterns to distinguish the different version of a app.
 
-برای اینکه نیاز به دوباره کاری نباشد، و شما بتوانید تست هایی که برای سامانه تستی ساخته اید را روی سامانه عملیاتی یا سایر سامانه ها نیز استفاده کنید،
-به آن قسمت از یو آر ال ها در یک سامانه ثابت است را بیس یوآرال می گوییم.
-شما براحتی با تعویض بیس یوآرال می توانید تست های ساخته شده را روی نسخه های مختلف سامانه تست کنید.
+For example, the following address is used to version in development phase:
+> http://test-me.com/app4dev/index.php
+and the following is used to the version in testing phase:
+> http://test-me.com/app4test/index.php
+and maybe the following for production:
+> http://test-me.com/index.php
+or for alpha version:
+> http://test-me.com/alpha/index.php
+and beta:
+> http://test-me.com/beta/index.php
+
+as you see, the `index.php` file is the same file in various version. The part of url before the `index.php` is static in the url and will appear in all page in that version. We use the name **Base Url** to the static part of url in a version.
+
+You can reuse test-cases that you have defined for a version, in others version just by changing the `base url` of tests.
 
 # Defining Flows
 ساخت فلو مانند ساخت توابع است. شما سکونس ها پشت هم قرار می دهید. و مشخص می کنید که این ورک فلو با چه پارامترهایی کار کند.
