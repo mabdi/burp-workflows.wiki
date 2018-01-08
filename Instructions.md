@@ -97,25 +97,31 @@ We have 3 types of variables.
 * Global
 
 
-The name of variables must be consist of _alphabetic_ and _numeric_ characters with _dash _and _underscore_.( Regex: `[A-Za-z0-9\-\_]+`)
+The name of variables must be consist of _alphabetic_ and _numeric_ characters with _dash_ and _underscore_.( Regex: `[A-Za-z0-9\-\_]+`)
 
 ### Parameters
 The parameters are the input value of a workflow and will initialize when workflow is calling. Parameters are defined in New-flow dialog in a comma separated form.
 
 ### Local variables
-متغیرهای محلی نوعی از متغیرها هستند که در وسط یک ورک فلو ساخته و مقداردهی می شوند و در طول آن استفاده می کنند. بعد از پایان اجرا مقدار آنها نیز از بین می رود.
-برای ساخت یک متغیر محلی باید در پنجره تعریف فلو دکمه Edit Requests را بزنید. در این پنجره در سمت چپ یک درخواست را انتخاب کنید تا تب های موجود در سمت راست مقداردهی شوند.
-در تب ریسپانس در قسمت پایینی دکمه + را بزنید. درحال حاضر 5 نوع متغیر پشتیبانی می شود:
-- استخراج داده از فیلدهای هیدن یک فرم
-- استخراج از یک کوکی که در ریسپانس دریافت شده است
-- استفاده از یک CSS Selector برای انتخاب یک فیلد
-- استفاده از Regex
-- کپتچای تصویری: در نظر گرفتن خروجی بعنوان یک عکس و نمایش یک پاپ آپ برای وارد کردن آن. مقدار وارد شده بصورت یک متغیر در نظر گرفته می شود.
+Local variables are build during a workflow running, and they are not accessible after finishing the execution.
+
+For creating a local variable click on **Edit Requests** button on New Flow dialog. a new dialog will appear. in the new window the request of current sequence are displayed. Select a request and click on **Response** tab in right side.
+
+![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/define-varianles.png)
+
+Click on **+** button. Currently, local variable can be extracted from response body in 5 forms:
+* Extract from a Hidden field. It's useful for csrf-tokens.
+* Extracting from a set-cookie header. It's useful for session-IDs.
+* Extracting data using CSS-Selector
+* Extracting data using regex
+* Image Captcha: In the responses with image data, you can use this type of variable. In run-time a pop-up dialog will appear and the image will displayed to you. you should write the text within image. the text you have entered considered as a variable.
 
 ### Global variables
 متغیرهای محلی متغیرهایی هستند که بصورت عمومی در همه ورک فلو ها استفاده می شوند. این متغیرها در دیتابیس ذخیره می شوند. 
 برای ساخت یک متغیر سراسری مانند متغیرهای محلی باید اقدام شود. در پنجره ساخت متغیر باید گزینه Global انتخاب شود.
 اگر نام یک متغیر گلوبال مقدار ثابت return بدون حساسیت به بزرگی و کوچکی باشد بصورت یک متغیرمحلی با نام سناریو ذخیره خواهد شد.
+
+![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/define-varianles2.png)
 
 ## Session Management
 شما می توانید مقدار سشن آیدی که در توکن رد وبدل می شود را برای هر سکونس در ورک فلو تعیین کنید.
