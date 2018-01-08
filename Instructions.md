@@ -1,86 +1,72 @@
 Welcome to the burp-workflows wiki!
 
 
-The `burp-workflows` is an opensource tool that can be useful for those struggling with workflow testing. This tool is implemented as a plugin for the `burp-suite`, famous security tool. It's compatible with both community and Pro version of burp suite.
+The `burp-workflows` is an opensource tool that can be useful for those struggling with workflow testing. This tool is implemented as a plugin for the `burp-suite`. It's compatible with both community and Pro version of burp suite.
 
 Here is some main features:
-* Recording browser traffics in the workflow definition proccess
-* Executing defined workflows with other Session-Ids
+* Define parametric workflows by recording browser traffics and adding custom parameters by marking place holders to HTTP requests
+* Execute defined workflows with custom parameters
+* Extract parameters from HTTP response and automatically add it to subsequent requests
 * Scripting to empower your tests
-* Reusing defined test-cases in different versions or different environments of application.
+* Reusing defined test-cases in different versions of an application.
 
-Using this tool in penetration testing, you dont need anymore to login and logout with differnt users several times.
+By using this tool, you don't need anymore to login and logout with differnt users several times.
 
 # Installation
-To install this tool download the compiled version from the [Hithub Home page](https://github.com/mabdi/burp-workflows/releases). Open burp suite and goto Extender Tab and add the jar file.
+To install this tool download the compiled version from the [Releases page](https://github.com/mabdi/burp-workflows/releases). Open burp suite and goto Extender Tab and add the jar file.
 
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/installing.PNG)
 
 Also, you can download the sourcecode, import it to an IDE and make a Burp-suite compatible JAR file.
 
-# Testing
+# Evaluation
 
-We have prepared [a small web app](https://github.com/mabdi/acme-workflow) to test the app.
+ [Here](https://github.com/mabdi/acme-workflow) is a small web application with some simple workflows. You can download and use it to evaluate the functionality of burp-workflows.
 
 # Basics
 
 What we mean when we say **Workflow**:
-> A workflow is a sequence of operations that is done by multiple persons with different roles in a system, to accomplish a specific goal.
+> A workflow is a sequence of operations that is done by multiple users with different roles in a system, to accomplish a specific goal.
 
 from technical perspective:
-> A workflow is a sequence of requests, that is done by different users of a system.
-
-for example a user requests to download a file, his request goes to his manager, and the manager confirms the access, then user can download the file. 
+> A workflow is a sequence of HTTP requests, that is done by different users of a system.
 
 We use the name **Sequence** to the parts of a workflow that is done by a single user. Technically a Sequence is the continuous requests that is sent by a single user (single session-id) in a workflow.
 
-In the previous example we have 3 sequences: 1. The user searches the file, and submit a request to access that 2. Manager clicks on the requests and view the detail of request and confirm the access 3. The user views the response of manager, and if it's approved, clicks on download.
+Consider a web portal with users in different roles. Based on the user's role he/she can access to some activities of the portal. Ordinary users can submit their download requests to portal and download will be started if the admin accepted the request. In this example the workflow consist of two sequences: one sequence for submitting the download request by ordinary user and other sequence for accepting download request by admin.
+
 
 Working with the burp-workflows consist of the following steps:
-* First in the **Sequences** tab, define the sequences.
-* Then, in the **Flows** tab, join the sequences together and make them parametric. this process is like a function definition in programming. you define a module the takes some parameters, does something and maybe returns a value.
-* In the **Scenarios** tab, you define test-cases. you select a flow, set values to it parameters and save it. this tab makes your test-cases reusable.
-* In the **Scripts** tab, you can make some scripts and inject them to a flow. Scripts enable you to do more advance and complicated works during the test.
+* In the **Sequences** tab, define the sequences.
+* In the **Flows** tab, create a flow by composing one or more sequences and adding custom parameters to each sequence. It's just like a function definition in a programming language, You define a function that takes some parameters, do something and maybe returns a value.
+* In the **Scenarios** tab, define your test-cases. Select a flow, initiate the parameters and save it. This tab makes your test-cases reusable.
+* In the **Scripts** tab, make some scripts and inject them to a flow. Scripts enable you to do more advance and complicated works during the test.
+
+![Screenshot](https://raw.githubusercontent.com/mabdi/burp-workflows/master/burp.png)
 
 # Recording Sequences
-First set your browsers proxy setting to work with `Burp-suite`. Go to **Sequnces** tab. and click **New**. A dialog will appear.
+Configure your browsers proxy settings to work with `Burp-suite`. Go to **Sequences** tab. and click **New**. A dialog will be appeared.
 
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/new-sequnce.png)
 
-Enter name and description of the sequence. Then click on the **Record** button.
+Enter a name and description for the sequence. Then click on the **Record** button.
 In the browser, start surfing (either with a logged-in or not-logged-in user). you will see that your requests are listed in the left-side List component.
-Select important and main requests of the sequence and add them to the right-side list. you can use filter checkbox to avoid displaying the static files like javascript and css files.
+Select requests that are required to accomplish the sequence and add them to the right-side list. You can use filter checkbox to avoid displaying the static files like javascript and css files.
 Obviously, the order of requests is important.
 
-for any reason, if you need to make a change and resend a request, you can edit request body in the request tab and click **resend** button.
+In case of need for request customization, use **resend** option.
 
 ## Base URL
 
-In the development environments, it's common to use some patterns to distinguish the different versions of an app.
+Re-usability for workflows is simply provided by little changes on HTTP requests URLs. Consider an application which is installed on two application servers with different IP/domain and different context roots. One of these installed application is used in alpha testing with address:
 
-For example, the following address may be used to a version in development phase:
+> http://alphaserver.inc/alpha/index.php
 
-> http://test-me.com/app4dev/index.php
+and other application is installed for beta test with address:
 
-and the following to a version in testing phase:
+> http://betaserver.inc/beta/index.php
 
-> http://test-me.com/app4test/index.php
-
-and maybe the following for production:
-
-> http://test-me.com/index.php
-
-or for alpha version:
-
-> http://test-me.com/alpha/index.php
-
-and beta:
-
-> http://test-me.com/beta/index.php
-
-as you see, the `index.php` file is the same file in various version. The part of url before the `index.php` is static in the url and will appear in all page in that version. We use the name **Base Url** to the static part of url in a version.
-
-You can reuse test-cases that you have defined for a version, in others version easily just by changing the `base url`.
+Defined workflows for alpha test can be simply reused for beta test just by replacing base URL http://alphaserver.inc/alpha to base URL http://betaserver.inc/beta when running workflow. 
 
 # Defining Flows
 
