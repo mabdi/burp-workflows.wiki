@@ -70,26 +70,26 @@ Defined workflows for alpha test can be simply reused for beta test just by repl
 
 # Defining Flows
 
-Defining flows are similar to defining functions in programming. You join sequences together and make them parametric. 
+Flow definition is just like function definition in programming languages. A flow has some inputs and can return some outputs. First step to create a flow is to select some sequences. Sequences can be customized by inserting place holders in HTTP requests. 
 
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/new-flow.png)
 
-You inject placeholders like `§id@params§` in different parts of a request. In run-time this place holders will filled with the value of the variables.
+You can insert placeholders like `§id@params§` in HTTP request body. In run-time this place holders will be filled with the value of the variables.
 
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/varianles.png)
 
 ## Variables
-We have 3 types of variables.
+There are 3 types of variables:
 
 * Parameter
 * Local
 * Global
 
 
-The name of variables must be consist of _alphabetic_ and _numeric_ characters with _dash_ and _underscore_.( Regex: `[A-Za-z0-9\-\_]+`)
+Variables name must be consist of _alphabetic_ and _numeric_ characters with _dash_ and _underscore_.( Regex: `[A-Za-z0-9\-\_]+`)
 
 ### Parameters
-The parameters are the input value of a workflow and will initialize when workflow is calling. Parameters are defined in the _New-flow_ dialog in a comma separated format.
+The parameters will be used as workflow's input and will be initialized when workflow is calling. Parameters are defined in the _New-flow_ dialog in a comma separated format.
 
 ### Local variables
 Local variables are initiated by received responses during a workflow running, and they are not accessible after finishing the execution.
