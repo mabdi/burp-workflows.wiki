@@ -140,7 +140,3 @@ The following code is an example for creating a new global variable. It also use
 `instance.updateGlobalVariable("session-"+ instance.getParams().get("username"), instance.queryLocalVariable("cookie-login"))`
 
 The API is not documented yet. But you can read the source code of [Flow_Running](https://github.com/mabdi/burp-workflows/blob/master/src/com/behsazan/controller/Flow_Running.java) Class and other classes and make use of their public members.
-
-# License
-
-TODO
