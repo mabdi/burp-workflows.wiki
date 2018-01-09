@@ -1,12 +1,10 @@
-Welcome to the burp-workflows wiki!
-
 
 The `burp-workflows` is an opensource tool that can be useful for those struggling with workflow testing. This tool is implemented as a plugin for the `burp-suite`. It's compatible with both community and Pro version of burp suite.
 
 Here is some main features:
-* Define parametric workflows by recording browser traffics and adding custom parameters by marking place holders to HTTP requests
-* Execute defined workflows with custom parameters
-* Extract parameters from HTTP response and automatically add it to subsequent requests
+* Defining parametric workflows by recording browser traffics and adding custom parameters by marking place holders to HTTP requests
+* Executing defined workflows with custom parameters
+* Extracting parameters from HTTP response and automatically add it to subsequent requests
 * Scripting to empower your tests
 * Reusing defined test-cases in different versions of an application.
 
