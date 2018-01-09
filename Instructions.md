@@ -89,21 +89,21 @@ There are 3 types of variables:
 Variables name must be consist of _alphabetic_ and _numeric_ characters with _dash_ and _underscore_.( Regex: `[A-Za-z0-9\-\_]+`)
 
 ### Parameters
-The parameters will be used as workflow's input and will be initialized when workflow is calling. Parameters are defined in the _New-flow_ dialog in a comma separated format.
+The parameters will be used as workflow's input and will be initialized when workflow is started. Parameters are defined in the _New-flow_ dialog in a comma separated format.
 
 ### Local variables
-Local variables are initiated by received responses during a workflow running, and they are not accessible after finishing the execution.
+A local variable is a temporary variable which is used to make relation among requests and will be created during a workflow running. These variables will be destroyed after the workflow execution has been finished. Received responses will be used to initialize local variables. 
 
-For creating a local variable click on **Edit Requests** button on New Flow dialog. a new dialog will appear. in the new window the request of current sequence are displayed. Select a request and click on **Response** tab in right side.
+To create a local variable click on **Edit Requests** button on New Flow dialog. A new dialog will be appeared. In the new window the requests of the current sequence will be displayed. Select a request and click on **Response** tab in right-side.
 
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/define-varianles.png)
 
-Click on **+** button. Currently, local variable can be extracted from response body in 5 forms:
-* Extract from a Hidden field. It's useful for csrf-tokens.
+Click on **+** button. Currently, local variable can be extracted from response body in these ways:
+* Extracting from a Hidden field. It's useful for CSRF-tokens.
 * Extracting from a set-cookie header. It's useful for session-IDs.
 * Extracting data using CSS-Selector
-* Extracting data using regex
-* Image Captcha: If the response is an CAPTCHA image, you can use this type of variable. In run-time a pop-up dialog will appear and the image will displayed to user. user should write the text within image. the text that user has entered is considered as the variable value.
+* Extracting data using REGEX
+* Image Captcha: If the response is a CAPTCHA image, you can use this type of variable. In run-time a pop-up dialog will be appeared and the image will be displayed to user. User should write the text within image. The text that user has entered is considered as the variable value.
 
 ### Global variables
 Global variables are variables that are persistent and you can use them in every workflow runs. We store these variables in database.
@@ -112,31 +112,30 @@ Defining a global variable is like defining a local variable, just check the **G
 
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/define-varianles2.png)
 
-If you define a global variable with the name **`return`** (in-case-sensitive), a global variable will made with the name of current scenario.
+By defining a global variable with the name **`return`** (in-case-sensitive), a global variable will be created with the name of current scenario.
 
 ## Session Management
-You can manage the session-id tokens that is passing in the cookie, for each sequence in a flow. You could use a static value, or derive value from a variable (parameter,local or global).
+This feature enable you to manage cookie fields in each sequence of a flow. Values of cookie fields can be set using a static value or a defined variable(parameter, global or local) to **change cookie** text box.
 
-If you leave this filed empty, no action will done to managing cookie in the sequence.
+If you leave this box empty, cookie will be sent without any changes.
 
-# Defining a Test (Scenario)
-Scenario or a Test-case is selecting a flow, initialize the parameters and execute it. It's similar to calling functions in programming.
+# Defining a Scenario
+A Scenario will be defined by selecting a flow and initializing input parameters. 
 
-The base URL should selected in this step.
 
 # Scripting
-If you need a complicated or advanced operations on request/responses, you can use scripting. You can write scripts and inject them in one of the following 5 spots:
-* Before test start
+If you need a complicated or advanced process on request/responses, you can use scripting feature. You can write scripts and inject them at a particular moment in the workflow lifecycle:
+* Before starting a test
 * Before initializing a request
 * After initializing a request
 * After a response received
-* After test finished
+* After finishing a test
 
 ![](https://raw.githubusercontent.com/mabdi/burp-workflows/master/wiki-files/scripting.png)
 
-Scripts can be in javascript, python or ruby. if you are using python or ruby, you must (define Jython or JRuby in Burp-suite first)[https://portswigger.net/burp/help/extender]. for using javascript no new module is needed.
+Scripts can be written in javascript, python or ruby. If you are intended to use python or ruby, you must (define Jython or JRuby in Burp-suite first)[https://portswigger.net/burp/help/extender]. No module is needed if you are Using javascript.
 
-For example, the following code makes a new global variable. It also uses values from local variables and parameters:
+The following code is an example for creating a new global variable. It also uses values from local variables and parameters:
 
 `instance.updateGlobalVariable("session-"+ instance.getParams().get("username"), instance.queryLocalVariable("cookie-login"))`
 
